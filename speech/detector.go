@@ -286,3 +286,11 @@ func (sd *Detector) Destroy() error {
 
 	return nil
 }
+
+func (sd *Detector) accountContext(sample []float32) []float32 {
+	if sd.currSample > 0 {
+		sample = append(sd.ctx[:], sample...)
+		copy(sd.ctx[:], sample[len(sample)-contextLen:])
+	}
+	return sample
+}

@@ -202,8 +202,6 @@ func (sd *Detector) Detect(pcm []float32) ([]Segment, error) {
 			return nil, fmt.Errorf("infer failed: %w", err)
 		}
 
-		sd.currSample += windowSize
-
 		if speechProb >= sd.cfg.Threshold && sd.tempEnd != 0 {
 			sd.tempEnd = 0
 		}
